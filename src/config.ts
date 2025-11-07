@@ -1,9 +1,3 @@
-// Environment Variables Type
-type EnvVariables = {
-  VITE_GEMINI_API_KEY: string;
-  VITE_API_BASE_URL: string;
-};
-
 // Get environment variables with type safety
 export const env = {
   geminiApiKey: import.meta.env.VITE_GEMINI_API_KEY as string,

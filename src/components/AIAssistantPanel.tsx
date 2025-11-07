@@ -42,7 +42,7 @@ const AIAssistantPanel: React.FC = () => {
   
   const [jdText, setJdText] = useState('');
   const [jdFile, setJdFile] = useState<File | null>(null);
-  const [jdUploading, setJdUploading] = useState(false);
+  const [, setJdUploading] = useState(false);
 
   // Use resume text from context if available, otherwise generate it from resumeData
   const resumePlainText = useMemo(() => {
@@ -205,28 +205,21 @@ const AIAssistantPanel: React.FC = () => {
                     const file = e.target.files?.[0];
                     if (file) {
                       setJdFile(file);
-                      if (file.type === 'application/pdf') {
-                        const text = await extractTextFromPdf(file);
-                        setJdText(text);
-                      } else {
-                        const text = await file.text();
-                        setJdText(text);
-                      }
+                      await handleUploadJD(file);
                     }
                   }}
                 />
               </div>
+              <button
+                onClick={() => calculateATS(contextResumeText || resumePlainText, jdText)}
+                disabled={aiLoading || !jdText.trim() || !(contextResumeText || resumePlainText)}
+                className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                title={!(contextResumeText || resumePlainText) ? "Please upload a resume first" : ""}
+              >
+                {aiLoading ? 'Analyzing...' : 'Analyze ATS Match'}
+              </button>
             </label>
-                        <button
-                  onClick={() => calculateATS(contextResumeText || resumePlainText, jdText)}
-                  disabled={aiLoading || !jdText.trim() || !(contextResumeText || resumePlainText)}
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
-                  title={!(contextResumeText || resumePlainText) ? "Please upload a resume first" : ""}
-                >
-                  {aiLoading ? 'Analyzing...' : 'Analyze ATS Match'}
-                </button>
           </div>
-          
           {/* Textarea for manual editing */}
           <div className="mt-2">
             <div className="flex items-center justify-between mb-1">

@@ -64,42 +64,6 @@ const AppContent = () => {
     }
   };
 
-  const ATSScore = () => {
-    const score = 87; // Mock score
-    const getScoreColor = (score: number) => {
-      if (score >= 80) return 'text-green-600 bg-green-100';
-      if (score >= 60) return 'text-yellow-600 bg-yellow-100';
-      return 'text-red-600 bg-red-100';
-    };
-
-    return (
-      <div className="bg-white rounded-xl shadow-md p-6 mb-6 form-section">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">ATS Score</h3>
-          <div className={`px-3 py-1 rounded-full text-sm font-medium ${getScoreColor(score)}`}>
-            {score}/100
-          </div>
-        </div>
-        <div className="w-full bg-gray-200 rounded-full h-2 mb-4">
-          <div
-            className="bg-gradient-to-r from-green-400 to-green-600 h-2 rounded-full transition-all duration-500"
-            style={{ width: `${score}%` }}
-          ></div>
-        </div>
-        <div className="space-y-2 text-sm text-gray-600">
-          <div className="flex items-center space-x-2">
-            <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-            <span>Strong keyword match</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <span className="w-2 h-2 bg-yellow-500 rounded-full"></span>
-            <span>Add more technical skills</span>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Sticky Header */}
