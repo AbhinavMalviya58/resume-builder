@@ -1,10 +1,10 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { GOOGLE_API_KEY } from "../config";
+import { config } from "../config";
 import type { AIResumeJSON, ATSResult } from "../types/ai";
 import type { ResumeData } from "../types/resume";
 
-// Initialize Gemini client
-const genAI = new GoogleGenerativeAI(GOOGLE_API_KEY);
+// Initialize Gemini client with API key from config
+const genAI = new GoogleGenerativeAI(config.api.headers.Authorization.replace('Bearer ', ''));
 const MODEL_NAME = "gemini-2.5-flash"; // fast and cost-efficient; can be swapped for pro
 
 const jsonSafety = (text: string) => {
